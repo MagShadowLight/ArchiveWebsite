@@ -42,8 +42,8 @@ function LeftSideBar() {
 
               <div className="col card primary-card">
                   <div className="card-header pr primary-card-header m-1">Site</div>
-                  <NavLink to="https://www.github.com" className="text-start m-3 primary-link">Source Code</NavLink>
-                  <NavLink to="https://www.github.com" className="text-start m-3 pr primary-link">Report a bug</NavLink>
+                  <NavLink to="https://github.com/MagShadowLight/ArchiveWebsite" className="text-start m-3 primary-link">Source Code</NavLink>
+                  <NavLink to="https://github.com/MagShadowLight/ArchiveWebsite/issues" className="text-start m-3 pr primary-link">Report a bug</NavLink>
                   <NavLink to="mailto:test@magshadowlight.com" className="text-start m-3 primary-link">Contact</NavLink>
               </div>
 
