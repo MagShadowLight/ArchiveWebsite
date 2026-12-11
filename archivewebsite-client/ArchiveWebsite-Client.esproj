@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7204101">
+    <PropertyGroup>
+        <StartupCommand>npm run dev</StartupCommand>
+        <ShouldRunNpmInstall>true</ShouldRunNpmInstall>
+        <ShouldRunBuildScript>false</ShouldRunBuildScript>
+        <PublishAssetsDirectory>$(MSBuildProjectDirectory)\dist</PublishAssetsDirectory>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+    <ItemGroup>
+      <Folder Include="tests\" />
+    </ItemGroup>
+    <ItemGroup>
+      <Script Include="..\.dockerignore">
+        <Link>.dockerignore</Link>
+      </Script>
+    </ItemGroup>
+</Project>

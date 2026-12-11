@@ -1,0 +1,99 @@
+.primary-card {
+    background: var(--card-bg) !important;
+    color: var(--text) !important;
+    border: 1px solid white !important;
+    border-radius: 0 !important;
+}
+
+.primary-button.active {
+    background-color: var(--button-bg) !important;
+    color: black !important;
+}
+
+.primary-button {
+    background: var(--card-secondary-bg) !important;
+    color: black !important;
+    border: 3px solid var(--bg) !important;
+    border-radius: 0 !important;
+}
+
+.primary-card-header {
+    background: var(--card-tertiary-bg) !important;
+    color: black !important;
+}
+
+.primary-textfield {
+    border: 3px solid var(--bg) !important;
+}
+
+.action-button {
+    background-color: var(--button-bg) !important;
+    color: var(--bg) !important;
+    border: 3px solid var(--bg) !important;
+    border-radius: 0 !important;
+}
+
+.danger {
+    color: var(--card-secondary-bg) !important;
+}
+
+.primary-text {
+    color: white !important;
+}
+
+.primary-link {
+    color: var(--card-secondary-bg) !important;
+}
+
+.primary-link:hover {
+    color: white !important;
+}
+
+.secondary-button {
+    background: var(--card-secondary-bg) !important;
+    color: black !important;
+    border: 3px solid var(--bg) !important;
+    border-radius: 0 !important;
+}
+
+.row-even {
+    background: #6B2CAB !important;
+    color: var(--text) !important;
+}
+
+.row-odd {
+    background: var(--card-bg) !important;
+    color: var(--text) !important;
+}
+
+.table-header {
+    background: #4A167F !important;
+    color: white !important;
+}
+
+.primary-link.row-even {
+    color: var(--card-secondary-bg) !important;
+}
+
+.primary-link.row-odd {
+    color: var(--card-secondary-bg) !important;
+}
+
+.primary-link.row-odd:hover {
+    color: white !important;
+}
+.primary-link.row-even:hover {
+    color: white !important;
+}
+
+.code {
+    background-color: var(--bg) !important;
+    color: white !important;
+    font-family: monospace;
+    border: 1px solid white !important;
+    border-radius: 0 !important;
+}
+
+.clickable {
+    cursor: pointer;
+}

@@ -1,0 +1,91 @@
+﻿services:
+  archivewebsite-client:
+    image: archivewebsite-client
+    build:
+      context: ./archivewebsite-client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=archive-proxy"
+      - "traefik.http.routers.archivewebsite-web.rule=Host(`${APP_HOST:?Set APP_HOST}`)"
+      - "traefik.http.routers.archivewebsite-web.entrypoints=web"
+      - "traefik.http.routers.archivewebsite-web.priority=1"
+      - "traefik.http.services.archivewebsite-web.loadbalancer.server.port=5173"
+
+  archivewebsite-server:
+    image: archivewebsite-server
+    build:
+      context: ./ArchiveWebsite-Server
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_HTTP_PORT: "5239"
+      ConnectionStrings__ArchiveDatabase: "Data Source=Data/Archive.db"
+      FileStorage__RootPath: /app/storage
+      ApiKey__Key: ${API_KEY:?Set API_KEY}
+    volumes:
+      - archive-data:/app/Data
+      - archive-storage:/app/storage
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=archive-proxy"
+      - "traefik.http.routers.archivewebsite-api.rule=Host(`${APP_HOST:?Set APP_HOST}`) && (PathPrefix(`${APP_API:?Set APP_API}`) || PathPrefix(`${APP_MCP:?Set APP_MCP}`))"
+      - "traefik.http.routers.archivewebsite-api.entrypoints=web"
+      - "traefik.http.routers.archivewebsite-api.priority=100"
+      - "traefik.http.services.archivewebsite-api.loadbalancer.server.port=5239"
+    
+  traefik:
+    image: traefik:latest
+    restart: unless-stopped
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=archive-proxy
+      - --entrypoints.web.address=:80
+#      - --api.insecure=true
+#      - --api.dashboard=true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - proxy
+#    ports:
+#      - "8080:8080"
+    
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command:
+      - tunnel
+      - --no-autoupdate
+      - run
+      - --token
+      - ${CLOUDFLARED_TOKEN:?Set CLOUDFLARED_TOKEN}
+    depends_on:
+      - traefik
+    networks:
+      - proxy
+    
+networks:
+  proxy:
+    name: archive-proxy
+    
+volumes:
+  archive-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${ARCHIVE_DATA_PATH:?Set ARCHIVE_DATA_PATH}
+  archive-storage:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${ARCHIVE_STORAGE_PATH:?Set ARCHIVE_STORAGE_PATH}

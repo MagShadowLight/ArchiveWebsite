@@ -1,0 +1,5 @@
+.site-footer {
+    background-color: var(--card-bg);
+    color: white;
+    border: 1px solid white;
+}

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+  </Folder>
+  <Project Path="archivewebsite-client/ArchiveWebsite-Client.esproj" />
+  <Project Path="ArchiveWebsite-Server.Tests/ArchiveWebsite-Server.Tests.csproj" />
+  <Project Path="ArchiveWebsite-Server/ArchiveWebsite-Server.csproj" />
+</Solution>
